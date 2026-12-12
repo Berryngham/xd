@@ -1,0 +1,573 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO — CONECTA EMPLEO
+   Regla 60-30-10:
+   - 60% Dominante: Blanco Humo (#F8FAFC) y Blanco Puro (#FFFFFF) -> Claridad y lectura descansada
+   - 30% Secundario: Azul Institucional (#1E3A8A) -> Confianza, profesionalismo y estructura
+   - 10% Acento: Naranja Coral (#EA580C) -> Llamados a la acción (CTA), alertas y foco
+   ========================================================================== */
+
+:root {
+  --color-dominant-bg: #F8FAFC;      /* 60% */
+  --color-dominant-surface: #FFFFFF; /* 60% */
+  --color-secondary: #1E3A8A;        /* 30% */
+  --color-secondary-light: #EFF6FF;
+  --color-accent: #EA580C;           /* 10% */
+  --color-accent-hover: #C2410C;
+  --color-text: #0F172A;
+  --color-muted: #475569;
+  --color-border: #CBD5E1;
+  --color-success: #15803D;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --font-size-base: 16px;
+}
+
+/* Modo Alto Contraste (Diseño Inclusivo) */
+body.high-contrast {
+  --color-dominant-bg: #FFFFFF;
+  --color-dominant-surface: #FFFFFF;
+  --color-secondary: #000000;
+  --color-secondary-light: #F1F5F9;
+  --color-accent: #B91C1C;
+  --color-text: #000000;
+  --color-muted: #1E293B;
+  --color-border: #000000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-dominant-bg);
+  color: var(--color-text);
+  line-height: 1.55;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Topbar (30% Color Secundario) */
+.topbar {
+  background-color: var(--color-secondary);
+  color: #FFFFFF;
+  padding: 0.9rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand__logo {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  font-weight: 800;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+.brand__title {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.brand__subtitle {
+  font-size: 0.8rem;
+  opacity: 0.88;
+}
+
+/* Navegación entre segmentos */
+.segment-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.segment-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+}
+
+.segment-btn:hover,
+.segment-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.28);
+  outline: 2px solid #FFFFFF;
+}
+
+.segment-btn.active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.a11y-controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.topbar .btn-outline {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Contenido Principal */
+.main-content {
+  padding: 1.75rem 1rem 3rem;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.screen-header h2 {
+  font-size: 1.6rem;
+  color: var(--color-secondary);
+  margin: 0.25rem 0;
+}
+
+.screen-desc {
+  color: var(--color-muted);
+  max-width: 680px;
+}
+
+.badge--secondary {
+  display: inline-block;
+  background-color: var(--color-secondary-light);
+  color: var(--color-secondary);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-secondary);
+}
+
+.privacy-pill {
+  background-color: var(--color-dominant-surface);
+  border: 1px solid var(--color-border);
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+/* Tarjetas IA con Control del Usuario */
+.ai-card {
+  background-color: var(--color-dominant-surface);
+  border-left: 5px solid var(--color-accent);
+  border-top: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.ai-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.ai-badge {
+  font-weight: 700;
+  color: var(--color-secondary);
+  font-size: 0.92rem;
+}
+
+.ai-controls {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.hidden {
+  display: none;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.chip {
+  background: var(--color-secondary-light);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Grids y Paneles */
+.grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 860px) {
+  .grid-2-1 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel,
+.job-card {
+  background-color: var(--color-dominant-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+}
+
+.sidebar-stack,
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Filtros e Inputs */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.input,
+.select {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background-color: var(--color-dominant-surface);
+  color: var(--color-text);
+}
+
+.input {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Tarjetas de Empleo */
+.job-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.job-card__title {
+  color: var(--color-secondary);
+  font-size: 1.12rem;
+}
+
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+  font-size: 0.86rem;
+  color: var(--color-muted);
+}
+
+.req-match {
+  background-color: #ECFDF5;
+  color: var(--color-success);
+  border: 1px solid #A7F3D0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+/* Botones (10% Color de Acento) */
+.btn-accent {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  min-height: 40px;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-accent:disabled {
+  background-color: var(--color-success);
+  cursor: default;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--color-secondary);
+  color: var(--color-secondary);
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  min-height: 34px;
+}
+
+/* Listas y etiquetas */
+.simple-list {
+  list-style: none;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.simple-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.deadline-tag {
+  background: var(--color-secondary-light);
+  color: var(--color-secondary);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.deadline-tag.urgent {
+  background: #FFF7ED;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+
+/* Segmento 2: Mapeador y Glosario */
+.skill-mapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.arrow-indicator {
+  font-size: 1.4rem;
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+.transfer-box {
+  flex: 1;
+  background: var(--color-secondary-light);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  min-width: 240px;
+}
+
+.glossary-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+.glossary-btn {
+  background: var(--color-secondary-light);
+  color: var(--color-secondary);
+  border: 1px solid var(--color-secondary);
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.glossary-box {
+  background: var(--color-dominant-bg);
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  border: 1px solid var(--color-border);
+}
+
+/* Segmento 3: Privacidad y Tabla Comparativa */
+.privacy-panel {
+  margin-bottom: 1.25rem;
+}
+
+.privacy-panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.privacy-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+}
+
+.compare-table th,
+.compare-table td {
+  border: 1px solid var(--color-border);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.compare-table th {
+  background-color: var(--color-secondary-light);
+  color: var(--color-secondary);
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-interview {
+  background: #FFF7ED;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+
+.status-review {
+  background: var(--color-secondary-light);
+  color: var(--color-secondary);
+}
+
+.muted-text {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+/* Toast de Confirmación Inmediata */
+.toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background-color: var(--color-secondary);
+  color: #FFFFFF;
+  padding: 0.85rem 1.2rem;
+  border-radius: 8px;
+  border-left: 5px solid var(--color-accent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: all 0.25s ease;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding: 1.25rem 0;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}

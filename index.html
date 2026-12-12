@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo — Desarrollo Profesional Centrado en el Usuario</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior institucional y selector de vistas por segmento -->
+  <header class="topbar" role="banner">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">CE</span>
+        <div>
+          <h1 class="brand__title">Conecta Empleo</h1>
+          <p class="brand__subtitle">Plataforma de Empleabilidad y Desarrollo Profesional</p>
+        </div>
+      </div>
+
+      <nav class="segment-nav" aria-label="Navegación entre perfiles de usuario">
+        <button class="segment-btn active" data-target="segmento-1" aria-pressed="true">
+          1. Estudiantes / Egresados
+        </button>
+        <button class="segment-btn" data-target="segmento-2" aria-pressed="false">
+          2. Reconversión Laboral
+        </button>
+        <button class="segment-btn" data-target="segmento-3" aria-pressed="false">
+          3. Profesionales sénior / Móvil
+        </button>
+      </nav>
+
+      <div class="a11y-controls" aria-label="Controles de accesibilidad">
+        <button id="toggle-contrast" class="btn-outline btn-sm" title="Alternar alto contraste">
+          Alto Contraste
+        </button>
+        <button id="toggle-font" class="btn-outline btn-sm" title="Aumentar tamaño de letra">
+          A+
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" id="main-content">
+    <!-- =========================================================
+         PANTALLA 1: ESTUDIANTES UNIVERSITARIOS Y RECIÉN EGRESADOS
+         ========================================================= -->
+    <section id="segmento-1" class="screen active" aria-labelledby="title-seg-1">
+      <div class="screen-header">
+        <div>
+          <span class="badge badge--secondary">Segmento 1 · Primer Empleo y Capacitación</span>
+          <h2 id="title-seg-1">Ruta de Empleabilidad Joven</h2>
+          <p class="screen-desc">
+            Filtros claros sin tecnicismos, alertas de cierre, ruta formativa y confirmación transparente de postulaciones.
+          </p>
+        </div>
+        <div class="privacy-pill" title="Tú decides qué empresas ven tus datos">
+          🔒 Perfil visible solo para reclutadores verificados
+        </div>
+      </div>
+
+      <!-- Funcionalidad IA 1: Asistente de Brechas de Habilidades con control de criterios -->
+      <aside class="ai-card" aria-label="Asistente IA de Ruta Formativa">
+        <div class="ai-card__header">
+          <div class="ai-badge">✨ IA Explicable · Ruta de Aprendizaje</div>
+          <button class="btn-outline btn-sm" id="toggle-ai-controls-1" aria-expanded="false">
+            Ajustar criterios de IA
+          </button>
+        </div>
+        <p class="ai-card__summary" id="ai-summary-1">
+          Para el puesto <strong>Analista UX Junior</strong> cumples el <strong>80%</strong> de requisitos. Te sugerimos reforzar <em>Prototipado en Figma</em> (curso gratuito de 6h).
+        </p>
+        <div class="ai-controls hidden" id="ai-controls-1">
+          <p class="control-label">Selecciona qué prioriza la IA en tus recomendaciones (tú mantienes el control):</p>
+          <div class="chip-group">
+            <label class="chip"><input type="checkbox" checked class="ai-pref-1" value="sin-exp" /> Sin experiencia previa</label>
+            <label class="chip"><input type="checkbox" checked class="ai-pref-1" value="remoto" /> Modalidad híbrida/remota</label>
+            <label class="chip"><input type="checkbox" class="ai-pref-1" value="certificado" /> Cursos con certificación</label>
+          </div>
+        </div>
+      </aside>
+
+      <div class="grid-2-1">
+        <!-- Columna principal: Convocatorias verificadas con glosario y postulación en 1 clic -->
+        <div>
+          <div class="filter-bar">
+            <input type="search" id="search-seg-1" class="input" placeholder="Buscar puesto (ej. Practicante, Soporte, Diseño)..." aria-label="Buscar oportunidades" />
+            <select id="filter-modalidad-1" class="select" aria-label="Filtrar por modalidad">
+              <option value="todos">Todas las modalidades</option>
+              <option value="Remoto">Remoto</option>
+              <option value="Híbrido">Híbrido</option>
+            </select>
+          </div>
+
+          <div id="jobs-list-1" class="card-stack"></div>
+        </div>
+
+        <!-- Columna lateral: Guardados con cuenta regresiva y estado de postulación -->
+        <aside class="sidebar-stack">
+          <div class="panel">
+            <h3>⏰ Guardados con Alerta de Cierre</h3>
+            <p class="muted-text">Evita perder fechas límite de capturas o enlaces sueltos.</p>
+            <ul id="saved-list-1" class="simple-list">
+              <li>
+                <strong>Practicante Desarrollo Web</strong>
+                <span class="deadline-tag urgent">Cierra en 2 días</span>
+              </li>
+              <li>
+                <strong>Beca Certificación Cloud</strong>
+                <span class="deadline-tag">Cierra en 6 días</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>📋 Estado de tus Postulaciones</h3>
+            <div id="status-tracker-1" class="tracker-box">
+              <p class="muted-text">Aún no has enviado postulaciones en esta sesión.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: PROFESIONALES EN RECONVERSIÓN LABORAL
+         ========================================================= -->
+    <section id="segmento-2" class="screen" aria-labelledby="title-seg-2">
+      <div class="screen-header">
+        <div>
+          <span class="badge badge--secondary">Segmento 2 · Cambio de Sector</span>
+          <h2 id="title-seg-2">Traductor de Habilidades y Transición</h2>
+          <p class="screen-desc">
+            Descubre roles compatibles con tu experiencia previa, traduce jerga técnica y reutiliza tu perfil sin formularios repetitivos.
+          </p>
+        </div>
+        <div class="privacy-pill">
+          🛡️ Perfil autocompletado (1 solo registro)
+        </div>
+      </div>
+
+      <!-- Funcionalidad IA 2: Mapeador de Habilidades Transferibles interactivo -->
+      <aside class="ai-card" aria-label="Traductor de Habilidades IA">
+        <div class="ai-card__header">
+          <div class="ai-badge">✨ IA · Mapeador de Habilidades Transferibles</div>
+          <span class="muted-text">Basado en tus habilidades actuales editables</span>
+        </div>
+        <div class="skill-mapper">
+          <div>
+            <label for="origin-role" class="control-label">Tu experiencia previa:</label>
+            <select id="origin-role" class="select">
+              <option value="docente">Docente / Capacitador</option>
+              <option value="ventas">Ejecutivo Comercial / Atención al Cliente</option>
+              <option value="admin">Asistente Administrativo / Operaciones</option>
+            </select>
+          </div>
+          <div class="arrow-indicator" aria-hidden="true">➔</div>
+          <div id="transfer-result" class="transfer-box">
+            <!-- Dinámico via JS -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Diccionario de términos técnicos + Roles compatibles -->
+      <div class="grid-2-1">
+        <div>
+          <h3>Roles Compatibles en Nuevos Sectores</h3>
+          <div id="jobs-list-2" class="card-stack"></div>
+        </div>
+
+        <aside class="sidebar-stack">
+          <div class="panel">
+            <h3>📖 Glosario de Términos del Sector</h3>
+            <p class="muted-text">Haz clic en un término técnico para ver su significado simple:</p>
+            <div class="glossary-terms">
+              <button class="glossary-btn" data-term="Scrum">¿Qué es Scrum?</button>
+              <button class="glossary-btn" data-term="KPI">¿Qué son KPIs?</button>
+              <button class="glossary-btn" data-term="Onboarding">¿Qué es Onboarding?</button>
+              <button class="glossary-btn" data-term="CRM">¿Qué es un CRM?</button>
+            </div>
+            <div id="glossary-definition" class="glossary-box">
+              Selecciona un término arriba para traducirlo a lenguaje cotidiano.
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>🎓 Micro-credenciales Puente</h3>
+            <ul class="simple-list">
+              <li><strong>Gestión Ágil para No Técnicos</strong> · 4 semanas</li>
+              <li><strong>Análisis de Datos con Excel y BI</strong> · 3 semanas</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: PROFESIONALES CON EXPERIENCIA / USO MÓVIL
+         ========================================================= -->
+    <section id="segmento-3" class="screen" aria-labelledby="title-seg-3">
+      <div class="screen-header">
+        <div>
+          <span class="badge badge--secondary">Segmento 3 · Profesionales con Experiencia</span>
+          <h2 id="title-seg-3">Comparador Ejecutivo y Privacidad Granular</h2>
+          <p class="screen-desc">
+            Compara salario, modalidad y crecimiento lado a lado, controla quién ve tus documentos y sigue tus entrevistas en tiempo real.
+          </p>
+        </div>
+      </div>
+
+      <!-- Control granular de privacidad (Principio de Confianza y Control) -->
+      <div class="panel privacy-panel">
+        <div class="privacy-panel__row">
+          <div>
+            <h3>🔐 Control de Privacidad de Documentos y CV</h3>
+            <p class="muted-text">Define exactamente quién puede visualizar tus antecedentes y certificados.</p>
+          </div>
+          <div class="privacy-toggles">
+            <label class="switch-label">
+              <input type="checkbox" id="priv-cv" checked /> Mostrar CV solo al postular
+            </label>
+            <label class="switch-label">
+              <input type="checkbox" id="priv-salary" /> Ocultar expectativa salarial
+            </label>
+            <label class="switch-label">
+              <input type="checkbox" id="priv-certs" checked /> Certificados verificables bajo solicitud
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Funcionalidad IA 3: Comparador Inteligente Multi-criterio -->
+      <aside class="ai-card" aria-label="Asistente IA Comparador de Ofertas">
+        <div class="ai-card__header">
+          <div class="ai-badge">✨ IA · Comparador Multi-criterio Transparente</div>
+          <div>
+            <label for="priority-select" class="control-label inline">Priorizar por:</label>
+            <select id="priority-select" class="select select-sm">
+              <option value="salario">Mejor Remuneración</option>
+              <option value="remoto">100% Remoto / Flexibilidad</option>
+              <option value="crecimiento">Plan de Crecimiento</option>
+            </select>
+          </div>
+        </div>
+        <p id="ai-compare-verdict" class="ai-card__summary"></p>
+      </aside>
+
+      <!-- Tabla comparativa responsive -->
+      <div class="panel table-wrapper">
+        <h3>Comparativa Directa de Oportunidades</h3>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Líder de Proyectos TI<br><span class="muted-text">TechAndes S.A.</span></th>
+              <th>Product Owner Senior<br><span class="muted-text">Finanzas Digitales</span></th>
+              <th>Consultor Transformación<br><span class="muted-text">Global Consulting</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Remuneración</strong></td>
+              <td>S/ 9,500</td>
+              <td>S/ 11,200</td>
+              <td>S/ 10,000 + bonos</td>
+            </tr>
+            <tr>
+              <td><strong>Modalidad</strong></td>
+              <td>100% Remoto</td>
+              <td>Híbrido (2 días oficina)</td>
+              <td>Remoto flexible</td>
+            </tr>
+            <tr>
+              <td><strong>Ubicación</strong></td>
+              <td>Lima / Nacional</td>
+              <td>San Isidro, Lima</td>
+              <td>Miraflores / Remoto</td>
+            </tr>
+            <tr>
+              <td><strong>Beneficios</strong></td>
+              <td>EPS 100%, bono anual</td>
+              <td>EPS, capacitaciones</td>
+              <td>Seguro internacional</td>
+            </tr>
+            <tr>
+              <td><strong>Crecimiento</strong></td>
+              <td>Línea a Gerencia TI</td>
+              <td>Stock options + liderazgo</td>
+              <td>Certificaciones pagadas</td>
+            </tr>
+            <tr>
+              <td><strong>Estado Proceso</strong></td>
+              <td><span class="status-pill status-interview">Entrevista Técnica (15 Dic)</span></td>
+              <td><span class="status-pill status-review">CV Revisado por Líder</span></td>
+              <td><button class="btn-accent btn-sm apply-senior-btn" data-job="Consultor Transformación">Postular con 1 clic</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notificación Toast para retroalimentación inmediata (Principio de Visibilidad del Estado) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Conecta Empleo</strong> · Prototipo UX/UI (HCI for UX Design) · Regla de color 60-30-10 aplicada.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
